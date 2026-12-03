@@ -1,106 +1,53 @@
-# AWS S3 Event-Driven Email Notification Using Terraform
+# AWS S3-SNS-SQS-Lambda Event-Driven Pipeline
 
 ## Project Overview
 
-This project demonstrates how to build an event-driven notification system on AWS using Terraform.
-
-Amazon S3 is configured to automatically trigger event notifications whenever a new object is uploaded to an S3 bucket. Amazon SNS receives the event and delivers an email notification to a subscribed email address.
-
-The entire infrastructure is provisioned and managed using Terraform (Infrastructure as Code).
+This project implements an event-driven AWS architecture using Terraform. When an object is uploaded to an Amazon S3 bucket, an event notification is published to Amazon SNS, which distributes the message to an email subscriber and an Amazon SQS queue. AWS Lambda consumes messages from SQS and processes both JSON and plain-text payloads, with execution logs captured in Amazon CloudWatch.
 
 ## Architecture
 
-**Amazon S3 → Amazon SNS → Email Notification**
+**Amazon S3 → Amazon SNS → Amazon SQS → AWS Lambda → Amazon CloudWatch**
 
-1. A user uploads an object to an Amazon S3 bucket.
-2. S3 detects the object creation event.
-3. S3 publishes the event notification to an SNS topic.
-4. SNS delivers the notification to the confirmed email subscriber.
+SNS also delivers email notifications to a subscribed email endpoint.
 
 ## AWS Services Used
 
-- **Amazon S3:** Object storage and event notification source.
-- **Amazon SNS:** Publish/Subscribe messaging service.
-- **Amazon IAM:** Resource-based permissions allowing S3 to publish to SNS.
-- **Amazon CloudWatch:** AWS monitoring and troubleshooting.
-- **Terraform:** Infrastructure provisioning and management.
-
-## Terraform Resources Implemented
-
-- `aws_s3_bucket`
-- `aws_s3_bucket_versioning`
-- `aws_sns_topic`
-- `aws_sns_topic_policy`
-- `aws_sns_topic_subscription`
-- `aws_s3_bucket_notification`
-- `aws_iam_policy_document`
+- **Amazon S3:** Object storage and event notifications.
+- **Amazon SNS:** Message distribution and email notifications.
+- **Amazon SQS:** Reliable message queuing.
+- **AWS Lambda:** Event-driven message processing.
+- **AWS IAM:** Roles and permissions.
+- **AWS KMS:** Encryption for SQS messages.
+- **Amazon CloudWatch:** Lambda execution logs and monitoring.
+- **Terraform:** Infrastructure as Code (IaC).
 
 ## Key Features
 
-- Automated email notifications on S3 object creation.
-- Event-driven communication between AWS services.
-- Secure SNS topic policy restricting publishing to the designated S3 bucket.
-- Email subscription confirmation.
-- Infrastructure deployment and management using Terraform.
+- Automated S3 object-created event notifications.
+- SNS message fan-out to email and SQS.
+- Lambda integration with SQS event source mapping.
+- Support for JSON and plain-text messages.
+- Encryption of SQS messages using AWS KMS.
+- Centralized logging with CloudWatch.
+- Infrastructure provisioning and management using Terraform.
 
-## Deployment Instructions
-
-### 1. Clone the repository
-
-```bash
-git clone <your-repository-url>
-cd <repository-name>
-```
-
-### 2. Initialize Terraform
+## Deployment
 
 ```bash
 terraform init
-```
-
-### 3. Format and validate the configuration
-
-```bash
-terraform fmt -recursive
+terraform fmt
 terraform validate
-```
-
-### 4. Configure your email address
-
-Update `terraform.tfvars`:
-
-```hcl
-notification_email = "your-email@example.com"
-```
-
-### 5. Review and deploy
-
-```bash
 terraform plan
 terraform apply
 ```
 
-### 6. Confirm your email subscription
+## Learning Objectives
 
-Check your inbox for the Amazon SNS subscription confirmation email and click the confirmation link.
+Demonstrate practical skills in AWS event-driven architecture, serverless computing, IAM permissions, encryption, message queuing, monitoring, and Terraform automation.
 
-### 7. Test the notification
-
-Upload a new object to the configured S3 bucket and verify that an email notification is received.
-
-## Learning Outcomes
-
-Through this project, I gained practical experience with:
-
-- AWS event-driven architecture.
-- Terraform resource dependencies and references.
-- AWS IAM resource-based policies.
-- S3 event notification configurations.
-- SNS topics and email subscriptions.
-- Infrastructure as Code and cloud automation.
-
+---
 ## Author
 
 **Ifeanyi Anthony Emereonyekwe**
 
-DevOps Engineer | AWS | Kubernetes | Terraform
+**Built with Terraform | AWS | Python**
